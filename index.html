@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/png" href="images/SV.ico" />
+        <title>Visualization of Sorting Algorithms</title>
+        <script src="script/jquery-3.4.1.min.js"></script>
+        <link rel="stylesheet" href="styles/fonts.css" />
+        <link rel="stylesheet" href="styles/style.css" />
+        <link rel="stylesheet" href="styles/interface.css" />
+    </head>
+    <body>
+        
+        <div id="menu">
+            <div id="sliders">
+                <div class="slider">
+                    <label for="speed">Speed</label>
+                    <input class="slider-input" name="speed" id="speed" type="range" min="1" max="100" value="50" step="10" />
+                    <span class="count" id="speed-count">0</span>
+                </div>
+                <div class="slider">
+                    <label for="elements">Elements</label>
+                    <input class="slider-input" name="elements" id="elements" type="range" min="10" max="25" value="10" />
+                    <span class="count" id="element-count">0</span>
+                </div>
+            </div>
+            <div id="algos">
+                <label>Algorithm</label>
+                <select id="algorithms">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="comb">Comb Sort</option>
+                    <option value="heap">Heap Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="shell">Shell Sort</option>
+                </select>
+            </div>
+            <div id="sort-order">
+                <label>Order</label>
+                <select id="order">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+            </div>
+            <div id="buttons">
+                <input type="button" id="sort" class="sort green" value="Sort" />
+                <input type="button" id="stop" value="Stop" disabled />
+                <input type="button" id="reset" class="green" value="Reset" />
+                <input type="button" id="restart" class="green" value="Restart" />
+            </div>
+        </div>
+        <div id="algo-info">
+            <div id="bubble-info" class="algo-container hidden">
+                <h2 class="algo-header">Bubble Sort</h2>
+                <span class="algo-details">
+                    Bubble sort works on the repeatedly swapping of adjacent elements until they are not in the intended order. 
+                    It is called bubble sort because the movement of array elements is just like the movement of air bubbles in the water. 
+                    Bubbles in water rise up to the surface; similarly, the array elements in bubble sort move to the end in each iteration.
+                </span>
+            </div>
+
+            <div id="comb-info" class="algo-container hidden">
+                <h2 class="algo-header">Comb Sort</h2>
+                <span class="algo-details">
+                    It is a comparison-based sorting algorithm that is mainly an improvement in bubble sort. In bubble sort, there is a comparison between the adjacent elements to sort the given array.
+                    So, in bubble sort, the gap size between the elements that are compared is 1.
+                    Comb sort improves the bubble sort by using a gap of size more than 1. The gap in the comb sort starts with the larger value and then shrinks by a factor of 1.3.
+                    The iteration continues until the gap is 1.
+                </span>
+            </div>
+
+            <div id="heap-info" class="algo-container hidden">
+                <h2 class="algo-header">Heap Sort</h2>
+                <span class="algo-details">
+                    In heap sort, basically, there are two phases involved in the sorting of elements. 
+                    By using the heap sort algorithm, they are as follows: <br/>
+                    The FIRST STEP includes the creation of a heap by adjusting the elements of the array.<br/>
+                    After the creation of heap, now remove the root element of the heap repeatedly by shifting it to the end of the array, and then store the heap structure with the remaining elements.
+                </span>
+            </div>
+
+            <div id="insertion-info" class="algo-container hidden">
+                <h2 class="algo-header">Insertion Sort</h2>
+                <span class="algo-details">
+                    The idea behind the insertion sort is that first take one element, iterate it through the sorted array. 
+                    Although it is simple to use, it is not appropriate for large data sets as the time complexity of insertion sort in the average case and worst case is O(n2), where n is the number of items.
+                    Insertion sort is less efficient than the other sorting algorithms like heap sort, quick sort, merge sort, etc.
+                </span>
+            </div>
+
+            <div id="selection-info" class="algo-container hidden">
+                <h2 class="algo-header">Selection Sort</h2>
+                <span class="algo-details">
+                    In selection sort, the smallest value among the unsorted elements of the array is selected in every pass and inserted to its appropriate position into the array.
+                    In this algorithm, the array is divided into two parts, first is sorted part, and another one is the unsorted part.
+                    The first smallest element is selected from the unsorted array and placed at the first position. After that second smallest element is selected and placed in the second position.
+                    The process continues until the array is entirely sorted.
+                </span>
+            </div>
+
+            <div id="shell-info" class="algo-container hidden">
+                <h2 class="algo-header">Shell Sort</h2>
+                <span class="algo-details">
+                    This algorithm first sorts the elements that are far away from each other, then it subsequently reduces the gap between them. 
+                    This gap is called as interval. 
+                    This interval can be calculated by using the Knuth's formula :<br/> hh = h * 3 + 1<br/>
+                    where, 'h' is the interval having initial value 1.  
+                </span>
+            </div>
+        </div>
+        <div id="container"><div id="bars"></div></div>
+
+        <script>
+            const CONTAINER_WIDTH = 600;
+            let TOTAL_ELEMENTS = document.getElementById("elements").value;
+            let SPEED = document.getElementById("speed").value;
+            let container = document.getElementById("bars");
+            let bars = document.getElementsByClassName("bar");
+        </script>
+
+        <script src="script/interface.js"></script>
+        <script src="script/animation.js"></script>
+        <script src="script/algorithms.js"></script>
+        <script src="script/testing.js"></script>
+    </body>
+</html>
